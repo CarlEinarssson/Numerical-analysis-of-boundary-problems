@@ -16,7 +16,7 @@ class Neumann(BC):
         BC.__init__(self, value)
 
 
-def FDMd2dx2 (L , BCleft , BCright , N = 100):    
+def FDMd2dx2(L, BCleft, BCright, N = 100):    
     dx = L / (N + 1)
     grid = np.linspace(0, L, N + 2)[1:-1]
     BCcorr = np.zeros(N)
