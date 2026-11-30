@@ -44,13 +44,14 @@ for i, N in enumerate(N_values):
     grid, eigenvals, eigenvecs, dx = solver(0, 0, 1, N, q_test)
     errors[i, :] = np.abs(eigenvals[:3] - exact_eigenvals)
 
+
 plt.figure()
 
 for j in range(3):
     plt.loglog(N_values, errors[:, j], "o-",label=f"Egenvärde {j + 1}")
 
-# Referenslinje med lutning -2 och samma startpunkt som de andra kurvorna
-reference = errors[0, 0] * (N_values[0] / N_values)**2
+# Referenslinje med lutning -2
+reference = (N_values[0] / N_values)**2
 plt.loglog(N_values, reference, "k--", label=r"Referens $N^{-2}$")
 
 plt.xlabel("N")
@@ -58,3 +59,4 @@ plt.ylabel(r"Absolutfel $|\lambda_{\Delta x} - \lambda|$")
 plt.legend()
 plt.grid(True, which="both")
 plt.show()
+

@@ -17,8 +17,15 @@ class Neumann(BC):
 
 
 def FDMd2dx2(L, BCleft, BCright, N = 100):    
-    dx = L / (N + 1)
-    grid = np.linspace(0, L, N + 2)[1:-1]
+
+    if isinstance(BCleft, Dirichlet) and isinstance(BCright, Neumann):
+        #om vi har blandade randvilkor byter vi till en grid som passar neuman
+        dx = L / N
+        grid = np.linspace(0, L, N + 1)[1:]
+    else:
+        dx = L / (N + 1)
+        grid = np.linspace(0, L, N + 2)[1:-1]
+
     BCcorr = np.zeros(N)
     
     c = np.zeros(N)
