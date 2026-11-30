@@ -19,4 +19,14 @@ def FDMSturmLiouville(L, BCleft, BCright, q, N=100):
 
 #4.3
 
-def solver()
+def solver(y_0, y_1, L, N):
+    dx, grid, A, BCcorr = FDMSturmLiouville(L, Dirichlet(y_0), Neumann(y_1), N)
+    eigenvals, eigenvecs = sp.linalg.eig(A)
+
+    # sorterar egenvärden
+    idx = np.argsort(np.abs(eigenvals))
+    eigenvals = eigenvals[idx]
+    eigenvecs = eigenvecs[:, idx]
+
+    return grid, eigenvals, eigenvecs
+
