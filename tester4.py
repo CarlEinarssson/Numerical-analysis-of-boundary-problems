@@ -36,6 +36,7 @@ plt.loglog(N_values, reference, "k--", label=r"Referens $N^{-2}$")
 plt.xlabel("N")
 plt.ylabel(r"Absolutfel $|\lambda_{\Delta x} - \lambda|$")
 plt.legend()
+plt.grid(True)
 plt.show()
 
 #egenmoder

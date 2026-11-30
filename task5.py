@@ -20,31 +20,49 @@ def schrod_solv(y_0, y_1, L, N, q):
     eigenvals = eigenvals[idx]
     eigenvecs = eigenvecs[:, idx]
 
+    E = -eigenvals.real
+    C, D = 10, 10  # Skalning för att kurvorna ska synas
+    x_plot = np.concatenate(([0], grid, [L]))
+
+    # Vågfunktioner
     plt.figure()
+
     for i in range(6):
         psi = eigenvecs[:, i]
         psi = psi / np.sqrt(np.sum(psi**2) / len(psi))
-        plt.plot(grid, psi, label=f"Tillstånd {i + 1}")
-        print(f"Egenvärde {i+1}: {eigenvals[i].real}")
+        psi = np.concatenate(([0], psi, [0]))
+
+        plt.plot(x_plot, E[i] + C*psi, label=f"Tillstånd {i + 1}")
+        plt.axhline(E[i], color="gray", linestyle="--", linewidth=0.7)
+        print(f"Energi {i + 1}: {E[i]:.8g}")
 
     plt.xlabel("x")
     plt.ylabel(r"$E_k + C\psi_k(x)$")
     plt.legend()
     plt.grid(True)
+
+    # Sannolikhetstätheter
+    plt.figure()
+
+    for i in range(6):
+        psi = eigenvecs[:, i]
+        psi = psi / np.sqrt(np.sum(psi**2) / len(psi))
+        psi = np.concatenate(([0], psi, [0]))
+
+        plt.plot(x_plot, E[i] + D*psi**2, label=f"Tillstånd {i + 1}")
+        plt.axhline(E[i], color="gray", linestyle="--", linewidth=0.7)
+
+    plt.plot(grid, q(grid), "k--", label="V(x)")
+    plt.xlabel("x")
+    plt.ylabel(r"$E_k + D|\psi_k(x)|^2$")
+    plt.legend()
+    plt.grid(True)
     plt.show()
 
-
 def V(x):
-    return x**3
+    #return 200*x**3
+    return np.zeros_like(x)
 
-plt.figure()
-V_x = np.linspace(0, 1, 500)
-plt.plot(V_x, V(V_x))
-plt.xlabel("x")
-plt.ylabel("V(x)")
-plt.legend()
-plt.grid(True)
-plt.show()
 
 schrod_solv(0, 0, 1, 499, V)
 
