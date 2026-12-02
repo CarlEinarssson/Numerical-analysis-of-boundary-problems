@@ -34,10 +34,11 @@ exact_y = y_exact(exact_x_grid)
 
 Ns = [5, 10, 20, 40, 80, 160, 320]
 
-plt.plot(grid_plot, u_plot)
-plt.plot(exact_x_grid, exact_y)
+plt.plot(grid_plot, u_plot, label="Numerisk lösning")
+plt.plot(exact_x_grid, exact_y, label="Exakt lösning", color="black", linestyle=":")
 plt.xlabel("x")
 plt.ylabel("y")
+plt.legend()
 plt.show()
 
 errors = []
