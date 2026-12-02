@@ -78,7 +78,7 @@ def schrod_solv(y_0, y_1, L, N, q):
 def V_0(x):
     return np.zeros_like(x)
 
-#schrod_solv(0, 0, 1, 499, V_0)
+schrod_solv(0, 0, 1, 499, V_0)
 
 
 #5.3
@@ -96,8 +96,8 @@ def V_trip(x):
     return 3000*np.cos(3*np.pi*x)**2
 
 
-#schrod_solv(0, 0, 1, 499, V_1)
-#schrod_solv(0, 0, 1, 499, V_2)
+schrod_solv(0, 0, 1, 499, V_1)
+schrod_solv(0, 0, 1, 499, V_2)
 
 schrod_solv(0, 0, 1, 499, V_goof)
 schrod_solv(0, 0, 1, 499, V_trip)
