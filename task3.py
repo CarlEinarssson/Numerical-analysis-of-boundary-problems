@@ -21,7 +21,8 @@ dx, x, A, BCcorr_M = FDMd2dx2(L, bc_M_left, bc_M_right, N=N)
 M = np.linalg.solve(A, q - BCcorr_M)
 
 #  u'' = M(x) / (E * I(x))
-I = 1e-3 * (3.0 - 2.0 * np.cos(np.pi * x / L) ** 12)
+#I = 1e-3 * (3.0 - 2.0 * np.cos(np.pi * x / L) ** 12)
+I = 3e-3
 _, _, A, BCcorr_u = FDMd2dx2(L, bc_u_left, bc_u_right, N=N)
 u = np.linalg.solve(A, M / (E * I) - BCcorr_u)
 
