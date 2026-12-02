@@ -24,6 +24,8 @@ def schrod_solv(y_0, y_1, L, N, q):
     C, D = 10, 10  # Skalning för att kurvorna ska synas
     x_plot = np.concatenate(([0], grid, [L]))
 
+    print(f"Energier för potentialen V = {q.__name__}:")
+
     # Vågfunktioner
     plt.figure()
 
