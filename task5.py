@@ -35,8 +35,8 @@ def schrod_solv(y_0, y_1, L, N, q):
         if q == V_0: #analytisk lösning för V = 0
             psi_exact = np.sin((i + 1) * np.pi * grid)
             psi_exact /= np.sqrt(np.sum(psi_exact**2) / len(psi_exact))
-            if np.dot(psi, psi_exact) < 0: #fråga om denna rad!!
-                psi = -psi
+            #if np.dot(psi, psi_exact) < 0: #fråga om denna rad!!
+                #psi = -psi
         
         psi = psi / np.sqrt(np.sum(psi**2) / len(psi))
         psi = np.concatenate(([0], psi, [0]))
@@ -96,11 +96,11 @@ def V_trip(x):
     return 3000*np.cos(3*np.pi*x)**2
 
 
-schrod_solv(0, 0, 1, 499, V_1)
-schrod_solv(0, 0, 1, 499, V_2)
+#schrod_solv(0, 0, 1, 499, V_1)
+#schrod_solv(0, 0, 1, 499, V_2)
 
-schrod_solv(0, 0, 1, 499, V_goof)
-schrod_solv(0, 0, 1, 499, V_trip)
+#schrod_solv(0, 0, 1, 499, V_goof)
+#schrod_solv(0, 0, 1, 499, V_trip)
 
 
 
