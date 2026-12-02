@@ -56,9 +56,12 @@ for N in Ns:
     dxs.append(dx)
     errors.append(error)
 
-plt.loglog(dxs, errors, "o-")
+plt.loglog(dxs, errors, "o-", label="RMS-fel")
+reference = errors[0] * (np.asarray(dxs) / dxs[0])**2
+plt.loglog(dxs, reference, "k:", label=r"Referens $\mathcal{O}(dx^2)$")
 plt.xlabel("Steglängd dx")
 plt.ylabel("RMS-fel")
+plt.legend()
 plt.grid(True)
 plt.show()
 
