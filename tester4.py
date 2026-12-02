@@ -36,6 +36,7 @@ plt.loglog(N_values, reference, "k--", label=r"Referens $N^{-2}$")
 plt.xlabel("N")
 plt.ylabel(r"Absolutfel $|\lambda_{\Delta x} - \lambda|$")
 plt.legend()
+plt.title("Absolutfel loglog")
 plt.grid(True)
 plt.show()
 
@@ -53,6 +54,7 @@ for k in range(3):
 plt.xlabel("x")
 plt.ylabel("u(x)")
 plt.legend()
+plt.title("Egenmoder")
 plt.grid(True)
 plt.show()
 
