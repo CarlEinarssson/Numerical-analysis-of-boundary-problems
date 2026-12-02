@@ -22,7 +22,7 @@ M = np.linalg.solve(A, q - BCcorr_M)
 
 #  u'' = M(x) / (E * I(x))
 I = 1e-3 * (3.0 - 2.0 * np.cos(np.pi * x / L) ** 12)
-_, _, _, BCcorr_u = FDMd2dx2(L, bc_u_left, bc_u_right, N=N)
+_, _, A, BCcorr_u = FDMd2dx2(L, bc_u_left, bc_u_right, N=N)
 u = np.linalg.solve(A, M / (E * I) - BCcorr_u)
 
 x_full = np.concatenate(([0.0], x, [L]))
