@@ -8,15 +8,17 @@ from scipy import sparse
 #task 2.3
 
 L = 5
-y_0 = 2
-y_L = 1
+y_0 = 0 #2
+y_L = 25 #1
 N = 100
 
 def y_exact(x):
-    return y_0 + (y_L - y_0)*x/L + np.sin(np.pi*x/L)
+    return np.exp(x) * np.sin(2*np.pi*x) + x**2
+    #return y_0 + (y_L - y_0)*x/L + np.sin(np.pi*x/L)
 
 def f(x):
-    return -(np.pi/L)**2 * np.sin(np.pi*x/L)
+    return np.exp(x) * ((1 - 4*np.pi**2) * np.sin(2*np.pi*x) + 4*np.pi * np.cos(2*np.pi*x)) + 2
+    #return -(np.pi/L)**2 * np.sin(np.pi*x/L)
     
 (dx, grid, A, BCcorr) = FDMd2dx2(L, Dirichlet(y_0), Dirichlet(y_L), N)
 
@@ -58,7 +60,7 @@ for N in Ns:
     errors.append(error)
 
 plt.loglog(dxs, errors, "o-", label="RMS-fel")
-reference = errors[0] * (np.asarray(dxs) / dxs[0])**2
+reference = errors[-1] * (np.asarray(dxs) / dxs[-1])**2
 plt.loglog(dxs, reference, "k:", label=r"Referens $\mathcal{O}(dx^2)$")
 plt.xlabel("Steglängd dx")
 plt.ylabel("RMS-fel")
